@@ -130,6 +130,3 @@ export EDITOR=hx
 
 # cargo bin last, so a locally-built binary (e.g. git-master hx) outranks the homebrew one
 export PATH="$HOME/.cargo/bin:$PATH"
-
-# Postgres.app (PostgreSQL 17)
-export PATH="/Applications/Postgres.app/Contents/Versions/17/bin:$PATH"
