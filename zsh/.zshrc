@@ -92,7 +92,7 @@ alias ':q'='exit'
 alias reload='source ~/.zshrc'
 alias h='hx .'
 alias t='tuicr'
-alias tuicr-review='~/.claude/skills/tuicr-review/tuicr-review'
+alias tr='~/.claude/skills/tuicr-review/tuicr-review'
 
 # custom utils
 alias config='$EDITOR ~/.zshrc'
