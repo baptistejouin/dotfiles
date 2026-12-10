@@ -1,0 +1,11 @@
+#!/bin/sh
+# Run the project's pinned node_modules/.bin/<tool> (walking up from $PWD), else the global one.
+tool="$1"; shift
+dir="$PWD"
+while [ "$dir" != "/" ]; do
+  if [ -x "$dir/node_modules/.bin/$tool" ]; then
+    exec "$dir/node_modules/.bin/$tool" "$@"
+  fi
+  dir=$(dirname "$dir")
+done
+exec "$tool" "$@"

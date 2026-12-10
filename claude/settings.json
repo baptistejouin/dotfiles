@@ -1,0 +1,32 @@
+{
+  "cleanupPeriodDays": 14,
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "workflowKeywordTriggerEnabled": false,
+  "respondToBashCommands": false,
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.claude/statusline-command.sh"
+  },
+  "enabledPlugins": {
+    "typescript-lsp@claude-plugins-official": true
+  },
+  "outputStyle": "concise",
+  "language": "english",
+  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "emojiCompletionEnabled": false,
+  "tui": "default",
+  "theme": "auto",
+  "editorMode": "normal",
+  "preferredNotifChannel": "ghostty",
+  "autoCompactEnabled": true,
+  "model": "fable"
+}

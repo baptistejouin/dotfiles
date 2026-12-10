@@ -88,11 +88,11 @@ bindkey '\e[1;3D' backward-word
 
 # Aliases
 alias ls='ls --color -la'
-alias vi='nvim'
-alias vim='nvim'
 alias ':q'='exit'
 alias reload='source ~/.zshrc'
 alias h='hx .'
+alias t='tuicr'
+alias tuicr-review='~/.claude/skills/tuicr-review/tuicr-review'
 
 # custom utils
 alias config='$EDITOR ~/.zshrc'
@@ -103,6 +103,19 @@ alias ghostty-config='$EDITOR "~/Library/Application Support/com.mitchellh.ghost
 
 alias c='claude'
 alias cr='claude --resume'
+# cw [name] [claude args...]: claude in a git worktree; without a name, picks a random word-word one
+cw() {
+  local name
+  if [[ $# -gt 0 && $1 != -* ]]; then
+    name=$1
+    shift
+  else
+    local adjectives=(amber brave calm clever cosmic crisp eager fuzzy gentle golden happy jolly lucky mellow misty nimble proud quiet rapid shiny silver sunny swift tidy witty)
+    local nouns=(badger breeze canyon cedar comet falcon forest harbor heron island lantern maple meadow orchid otter pebble pine rabbit river sparrow summit tiger valley walnut willow)
+    name="${adjectives[RANDOM % ${#adjectives[@]} + 1]}-${nouns[RANDOM % ${#nouns[@]} + 1]}"
+  fi
+  claude --worktree "$name" "$@"
+}
 alias z='zellij'
 alias za='zellij attach'
 alias git-prune-gone="git branch -vv | awk '/: gone]/{print \$1}' | xargs -r git branch -D"
@@ -118,4 +131,5 @@ export EDITOR=hx
 # cargo bin last, so a locally-built binary (e.g. git-master hx) outranks the homebrew one
 export PATH="$HOME/.cargo/bin:$PATH"
 
-
+# Postgres.app (PostgreSQL 17)
+export PATH="/Applications/Postgres.app/Contents/Versions/17/bin:$PATH"

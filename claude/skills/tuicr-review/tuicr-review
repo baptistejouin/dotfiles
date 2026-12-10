@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Open tuicr in a new Zellij tab rooted in the repo/worktree of a folder.
+# Usage: tuicr-review [-C <folder>] [tuicr args...]
+set -euo pipefail
+
+folder=$PWD
+if [ "${1:-}" = "-C" ]; then
+  folder=${2:?"-C needs a folder"}
+  shift 2
+fi
+
+if dir=$(git -C "$folder" rev-parse --show-toplevel 2>/dev/null); then
+  label=$(git -C "$dir" branch --show-current)
+  label=${label:-$(git -C "$dir" rev-parse --short HEAD)}
+else
+  dir=$(cd "$folder" && pwd)
+  label=$(basename "$dir")
+  set -- --file . "$@"
+fi
+name="review:$label"
+
+if [ -z "${ZELLIJ:-}" ]; then
+  echo "Not inside Zellij. Run: cd $dir && tuicr $*"
+  exit 1
+fi
+
+if zellij action query-tab-names | grep -Fxq -- "$name"; then
+  zellij action go-to-tab-name "$name"
+  echo "Tab $name already open on $dir"
+  exit 0
+fi
+
+zellij action new-tab --close-on-exit --name "$name" --cwd "$dir" -- tuicr "$@" >/dev/null
+echo "Opened $name on $dir"

@@ -5,7 +5,7 @@ config-version = 2
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
-on-focus-changed = ['exec-and-forget ~/.config/aerospace/ghostty-focus-mode.sh']
+on-focus-changed = ['exec-and-forget ~/.config/aerospace/focus-mode.sh']
 start-at-login = true
 
 persistent-workspaces = ['1', '2', '3', '9', '0', 'q', 'w', 'e']
@@ -14,15 +14,15 @@ persistent-workspaces = ['1', '2', '3', '9', '0', 'q', 'w', 'e']
 #   'exec-and-forget borders active_color=0xffe1e3e4 inactive_color=0xff494d64 width=5.0'
 # ]
 
-accordion-padding = 48
+accordion-padding = 18
 
 [gaps]
 inner.horizontal = 0
 inner.vertical = 0
-outer.left = [{ monitor.secondary = 128 }, 0]
+outer.left = [{ monitor.secondary = 32 }, 0]
 outer.bottom = [{ monitor.secondary = 32 }, 0]
 outer.top = [{ monitor.secondary = 32 }, 0]
-outer.right = [{ monitor.secondary = 448 }, 0]
+outer.right = [{ monitor.secondary = 32 }, 0]
 
 [workspace-to-monitor-force-assignment]
 1 = 'secondary'
@@ -82,12 +82,14 @@ ctrl-shift-w = 'exec-and-forget ~/.config/aerospace/move-focused-app-to-workspac
 ctrl-shift-e = 'exec-and-forget ~/.config/aerospace/move-focused-app-to-workspace.sh e'
 
 [mode.layout.binding]
-esc = ['mode main']
+# every exit goes back through focus-mode.sh so Ghostty/Helium/toggled workspaces keep passthrough
+esc = ['mode main', 'exec-and-forget ~/.config/aerospace/focus-mode.sh']
 
-r = ['flatten-workspace-tree', 'mode main']               # reset layout
-f = ['layout floating tiling', 'mode main']               # floating layout
-a = ['layout accordion horizontal vertical', 'mode main'] # accordion layout
-v = ['layout tiles horizontal vertical', 'mode main']     # split layout
+r = ['flatten-workspace-tree', 'mode main', 'exec-and-forget ~/.config/aerospace/focus-mode.sh']               # reset layout
+f = ['layout floating tiling', 'mode main', 'exec-and-forget ~/.config/aerospace/focus-mode.sh']               # floating layout
+a = ['layout accordion horizontal vertical', 'mode main', 'exec-and-forget ~/.config/aerospace/focus-mode.sh'] # accordion layout
+v = ['layout tiles horizontal vertical', 'mode main', 'exec-and-forget ~/.config/aerospace/focus-mode.sh']     # split layout
+p = ['mode main', 'exec-and-forget ~/.config/aerospace/focus-mode.sh toggle']                                  # flip passthrough for this workspace (again = back to auto)
 j = ['join-with left']
 
 # [[on-window-detected]]
@@ -121,8 +123,18 @@ run = ['move-node-to-workspace w --focus-follows-window']
 if.app-id = 'com.usebruno.app'
 run = ['move-node-to-workspace 3 --focus-follows-window']
 
-[mode.ghostty.binding]
-# alt-hjkl intentionally left unbound so Ghostty receives them
+[[on-window-detected]]
+if.app-id = 'com.tinyspeck.slackmacgap'
+run = ['move-node-to-workspace q --focus-follows-window']
+
+[[on-window-detected]]
+if.app-id = 'com.bitwarden.desktop'
+run = ['layout floating']
+
+# Same as main minus alt-hjkl, so the focused app gets them.
+# Used for Ghostty (splits), Helium (alt-h/l = prev/next tab via macOS app shortcuts),
+# unless flipped per workspace with layout mode + p. Selected by focus-mode.sh.
+[mode.passthrough.binding]
 alt-shift-semicolon = 'mode layout'
 
 alt-tab = 'workspace-back-and-forth'
@@ -132,7 +144,6 @@ alt-2 = 'workspace 2'
 alt-3 = 'workspace 3'
 alt-9 = 'workspace 9'
 alt-0 = 'workspace 0'
-
 alt-q = 'workspace q'
 alt-w = 'workspace w'
 alt-e = 'workspace e'
@@ -142,7 +153,6 @@ alt-shift-2 = 'move-node-to-workspace 2 --focus-follows-window'
 alt-shift-3 = 'move-node-to-workspace 3 --focus-follows-window'
 alt-shift-9 = 'move-node-to-workspace 9 --focus-follows-window'
 alt-shift-0 = 'move-node-to-workspace 0 --focus-follows-window'
-
 alt-shift-q = 'move-node-to-workspace q --focus-follows-window'
 alt-shift-w = 'move-node-to-workspace w --focus-follows-window'
 alt-shift-e = 'move-node-to-workspace e --focus-follows-window'
