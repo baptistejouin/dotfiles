@@ -3,7 +3,7 @@
 # Usage: move-focused-app-to-workspace.sh <workspace>
 
 ws="$1"
-AERO="$HOME/.homebrew/bin/aerospace"
+AERO="/opt/homebrew/bin/aerospace"
 
 [ -z "$ws" ] && exit 1
 [ -x "$AERO" ] || exit 1

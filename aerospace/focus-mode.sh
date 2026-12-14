@@ -4,7 +4,7 @@
 # Usage: focus-mode.sh          -> apply the right mode
 #        focus-mode.sh toggle   -> flip the mode for the focused workspace; toggle again = back to auto
 
-AERO="$HOME/.homebrew/bin/aerospace"
+AERO="/opt/homebrew/bin/aerospace"
 STATE="$HOME/.cache/aerospace/override" # one file per workspace, containing the forced mode
 
 ws=$("$AERO" list-workspaces --focused)
