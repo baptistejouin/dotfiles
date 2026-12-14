@@ -91,8 +91,7 @@ alias ls='ls --color -la'
 alias ':q'='exit'
 alias reload='source ~/.zshrc'
 alias h='hx .'
-alias t='tuicr'
-alias tr='~/.claude/skills/tuicr-review/tuicr-review'
+alias t='~/.claude/skills/tuicr-review/tuicr-review'
 
 # custom utils
 alias config='$EDITOR ~/.zshrc'
