@@ -40,3 +40,7 @@
   # `mine` is ~/bin/git-mine
   # `deletemerged` is ~/bin/git-deletedmerged
   # `squash` is ~/bin/git-squash
+
+# work repos (anything under ~/w/) use the work identity
+[includeIf "gitdir:~/w/"]
+  path = ~/.gitconfig-work
