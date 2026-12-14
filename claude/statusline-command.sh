@@ -27,7 +27,8 @@ to_https() {
   echo "${url%.git}"
 }
 
-dir_segment=$(osc8_link "file://${cwd}" "$dir_name")
+# Click copies the path to the clipboard (handled by ~/Applications/CopyPath.app, copypath:// scheme)
+dir_segment=$(osc8_link "copypath://copy/$(jq -rn --arg p "$cwd" '$p|@uri')" "$dir_name")
 
 remote_url=$(git --no-optional-locks remote get-url origin 2>/dev/null)
 https_url=$( [ -n "$remote_url" ] && to_https "$remote_url" )
