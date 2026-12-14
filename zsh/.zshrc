@@ -5,29 +5,15 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-export PATH="$PATH:/usr/local/bin"
-
-# for git friendly, see: https://github.com/git-friendly/git-friendly
-export PATH=~/dev/git-friendly:$PATH
-
-# for python3
-export PATH="$HOME/.pyenv/shims:$PATH"
-
-# homebrew
-export PATH="$HOME/.homebrew/bin:$PATH"
-# end of homebrew
-
 # NVM (sourced after homebrew so its bin dir takes priority on PATH)
 export NVM_DIR="$HOME/.nvm"
-[ -s "$HOME/.homebrew/opt/nvm/nvm.sh" ] && \. "$HOME/.homebrew/opt/nvm/nvm.sh"
-[ -s "$HOME/.homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "$HOME/.homebrew/opt/nvm/etc/bash_completion.d/nvm"
+[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"
+[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
 # end of NVM
 
-# The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=(/Users/baptistejouin/.docker/completions $fpath)
+# Completions
 autoload -Uz compinit
 compinit
-# End of Docker CLI completions
 
 # Zinit
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
@@ -121,11 +107,12 @@ alias git-prune-gone="git branch -vv | awk '/: gone]/{print \$1}' | xargs -r git
 
 alias noop='cd ~/noop'
 alias temp='cd /tmp'
-alias w='cd ~/workflow'
+alias w='cd ~/w'
 alias tsfmt='biome format --stdin-file-path=x.ts'
 
 # variables
 export EDITOR=hx
+alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 
-# cargo bin last, so a locally-built binary (e.g. git-master hx) outranks the homebrew one
-export PATH="$HOME/.cargo/bin:$PATH"
+# clove: cd into clones, completions
+eval "$(clove shell-init zsh)"
