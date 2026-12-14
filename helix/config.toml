@@ -1,5 +1,6 @@
-theme = "material_deep_ocean_edited"
+# theme = "material_deep_ocean_edited"
 # theme = "zed_onelight"
+theme = "github_dark"
 
 [editor]
 line-number = "relative"
